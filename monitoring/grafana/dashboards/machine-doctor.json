@@ -1,0 +1,61 @@
+{
+  "title": "Machine Doctor - MLOps Overview",
+  "uid": "machine-doctor-overview",
+  "schemaVersion": 39,
+  "refresh": "5s",
+  "time": { "from": "now-15m", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Request Rate (req/s)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "sum(rate(machine_doctor_requests_total[1m]))",
+          "legendFormat": "Total RPS"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "p95 Prediction Latency (seconds)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(machine_doctor_prediction_latency_seconds_bucket[1m])) by (le))",
+          "legendFormat": "p95 Latency"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Predictions by Class (0 = Normal, 1 = Failure)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "sum by (predicted_class) (rate(machine_doctor_predictions_total[1m]))",
+          "legendFormat": "Class {{predicted_class}}"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Total Predictions Served",
+      "type": "stat",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        {
+          "expr": "sum(machine_doctor_predictions_total)",
+          "legendFormat": "Total"
+        }
+      ]
+    }
+  ]
+}

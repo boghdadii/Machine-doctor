@@ -1,0 +1,25 @@
+{
+  "winner": {
+    "model": "xgboost",
+    "precision": 0.6136,
+    "recall": 0.7941,
+    "f1": 0.6923,
+    "pr_auc": 0.814
+  },
+  "all": [
+    {
+      "model": "random_forest",
+      "precision": 0.6923,
+      "recall": 0.6618,
+      "f1": 0.6767,
+      "pr_auc": 0.7556
+    },
+    {
+      "model": "xgboost",
+      "precision": 0.6136,
+      "recall": 0.7941,
+      "f1": 0.6923,
+      "pr_auc": 0.814
+    }
+  ]
+}
