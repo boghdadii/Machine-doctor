@@ -28,8 +28,8 @@ services:
       - ../monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
       - ../monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
     environment:
-      - GF_SECURITY_ADMIN_USER=admin
-      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_SECURITY_ADMIN_USER=${GRAFANA_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_ADMIN_PASSWORD:-changeme}
     depends_on:
       - prometheus
     restart: unless-stopped
@@ -41,8 +41,8 @@ services:
     environment:
       - PROMETHEUS_URL=http://prometheus:9090
       - GRAFANA_URL=http://grafana:3000
-      - GRAFANA_USER=admin
-      - GRAFANA_PASS=admin
+      - GRAFANA_USER=${GRAFANA_ADMIN_USER:-admin}
+      - GRAFANA_PASS=${GRAFANA_ADMIN_PASSWORD:-changeme}
       - POLL_INTERVAL=10
       - WINDOW_SIZE=15
       - Z_THRESHOLD=3.0

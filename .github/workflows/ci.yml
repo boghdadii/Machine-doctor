@@ -28,7 +28,7 @@ jobs:
         run: pytest -v
 
   docker-build:
-    name: Build Docker Image
+    name: Build & Scan Docker Image
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -36,6 +36,14 @@ jobs:
 
       - name: Build FastAPI Docker image
         run: docker build -f docker/Dockerfile -t machine-doctor-api:ci .
+
+      - name: Scan Docker image with Trivy
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          image-ref: "machine-doctor-api:ci"
+          format: "table"
+          exit-code: "0"
+          severity: "CRITICAL,HIGH"
 
   terraform-validate:
     name: Validate Terraform
